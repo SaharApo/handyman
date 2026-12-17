@@ -1,26 +1,105 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-heebo), "Assistant", system-ui, sans-serif;
+  --font-display: var(--font-rubik), var(--font-heebo), system-ui, sans-serif;
+  --color-paper: #fbf9ff;
+  --color-paper-2: #f0ecff;
+  --color-ink: #17142b;
+  --color-ink-soft: #55526f;
+  --color-brand: #6a52e3;
+  --color-brand-dark: #4b38b5;
+  --color-sun: #ffd9c7;
+  --color-mint: #c9f1e3;
+  --color-line: #e2dcf6;
+  --color-wa: #0b7d3b;
+  --color-wa-dark: #086330;
+  --shadow-glass: 0 20px 40px -22px rgba(80, 60, 160, 0.4);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #fbf9ff;
+  --foreground: #17142b;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-heebo), "Assistant", system-ui, sans-serif;
+  line-height: 1.65;
+  padding-bottom: 6rem;
+  background:
+    radial-gradient(60% 40% at 8% 0, #e9e3ff 0, transparent 70%),
+    radial-gradient(50% 40% at 100% 18%, #ffe6d8 0, transparent 70%),
+    radial-gradient(60% 40% at 50% 100%, #dff6ee 0, transparent 70%),
+    var(--background);
+  background-attachment: fixed;
 }
+@media (min-width: 768px) {
+  body { padding-bottom: 0; }
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* זכוכית: כרטיס חצי שקוף עם טשטוש */
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-glass);
+}
+
+/* הדגשת מילה בכותרת: גלולה סגולה */
+.pill {
+  display: inline-block;
+  background: var(--color-brand);
+  color: #fff;
+  border-radius: 0.38em;
+  padding: 0 0.22em;
+  transform: rotate(-2deg);
+}
+.mark { background: none; }
+
+/* אנימציות. כולן כבויות למי שביקש פחות תנועה */
+@keyframes rise { from { transform: translateY(105%); } }
+@keyframes bob { 50% { transform: translateY(-9px); } }
+@keyframes wave { 50% { transform: rotate(6deg) translateY(-4px); } }
+@keyframes spin-rev { to { transform: rotate(-360deg); } }
+@keyframes enter { from { opacity: 0; transform: translateY(18px) scale(0.97); } }
+
+.word { display: inline-block; overflow: hidden; vertical-align: bottom; padding-block: 0.04em; }
+.word > span { display: inline-block; animation: rise 0.8s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+.word:nth-child(2) > span { animation-delay: 0.1s; }
+.word:nth-child(3) > span { animation-delay: 0.2s; }
+.bob-a { animation: bob 5s ease-in-out infinite; }
+.bob-b { animation: bob 6s -2s ease-in-out infinite; }
+.bob-c { animation: bob 7s -1s ease-in-out infinite; }
+.wave { animation: wave 3.5s ease-in-out infinite; transform-origin: 50% 90%; }
+.spin-rev { animation: spin-rev 16s linear infinite; }
+.enter { animation: enter 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+.lift { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.lift:hover { transform: translateY(-6px) rotate(-0.5deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+
+.prose-he p + p { margin-top: 1rem; }

@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# הנדימן בראשון לציון – אתר הנדימן בראשון לציון והסביבה
 
-## Getting Started
+Next.js (App Router) + TypeScript + Tailwind v4 + shadcn/ui. סטטי לחלוטין (SSG), עברית RTL, מוכן ל-Vercel.
 
-First, run the development server:
+## מה למלא לפני העלייה לאוויר
+הכול ב-`lib/business.ts` (חפשו `TODO`):
+1. שם העסק, שם פרטי, טלפון ווואטסאפ (חייבים להיות זהים לפרופיל העסק בגוגל)
+2. שעות פעילות ומדיניות (תשלום, זמן תגובה) – מזינים את עמוד השאלות הנפוצות
+3. באתר אין מחירים בכוונה: הצעת מחיר ניתנת בוואטסאפ
+4. `ownerStory`, `ownerPhoto`, `reviews`, `beforeAfter` – רק תוכן אמיתי
+5. `links` – פרופיל גוגל, ביקורות, רשתות
+6. `siteUrl` אם הדומיין שונה
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## פקודות
+- `npm run dev` / `npm run build` / `npm start`
+- `npx tsx scripts/verify-content.ts` – בדיקת שלמות תוכן (FAQ 4–6, קישורים)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## מבנה
+- `lib/data/*` תוכן השירותים, `lib/areas.ts` אזורים, `lib/faq.ts` שאלות כלליות ו"מה אני לא עושה"
+- `lib/seo.ts` סכמות JSON-LD, `lib/llms.ts` ל-`/llms.txt` ו-`/llms-full.txt`
+- `app/robots.ts`, `app/sitemap.ts`, `opengraph-image.tsx` (גלובלי, לכל שירות ולכל אזור)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## מדידת לחיצות (אופציונלי)
+להפעלת מדידה של לחיצות על וואטסאפ וטלפון (Google Analytics 4), הגדירו ב-Vercel את המשתנה `NEXT_PUBLIC_GA_ID` (למשל `G-XXXXXXXXXX`).
+בלי המשתנה לא נטען שום סקריפט. האירועים: `whatsapp_click`, `phone_click` עם המיקום בדף.
+שימו לב: בישראל כדאי לוודא שיש מדיניות פרטיות באתר לפני הפעלת מדידה.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## מדריכים
+המדריכים נמצאים ב-`lib/guides.ts`. להוספת מדריך חדש מוסיפים פריט למערך, והוא יופיע אוטומטית באתר, ב-sitemap וב-llms.txt.
