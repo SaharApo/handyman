@@ -16,7 +16,7 @@ export function pageMetadata(opts: {
   return {
     title: opts.title,
     description: opts.description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: { "he-IL": url, "x-default": url } },
     openGraph: {
       title: opts.title,
       description: opts.description,
@@ -28,6 +28,13 @@ export function pageMetadata(opts: {
     twitter: { card: "summary_large_image", title: opts.title, description: opts.description },
   };
 }
+
+/** עיר בישראל, עם שיוך מפורש למדינה */
+const cityNode = (name: string) => ({
+  "@type": "City",
+  name,
+  containedInPlace: { "@type": "Country", name: "Israel", alternateName: business.countryName },
+});
 
 const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -46,9 +53,14 @@ export function localBusinessJsonLd() {
     address: {
       "@type": "PostalAddress",
       addressLocality: business.city,
+      addressRegion: business.geo.regionName,
       addressCountry: business.country,
     },
-    areaServed: business.serviceAreas.map((name) => ({ "@type": "City", name })),
+    geo: { "@type": "GeoCoordinates", latitude: business.geo.lat, longitude: business.geo.lng },
+    currenciesAccepted: business.geo.currency,
+    paymentAccepted: business.policies.payment,
+    knowsLanguage: "he",
+    areaServed: business.serviceAreas.map(cityNode),
     openingHoursSpecification: business.hours.map((h) => ({
       "@type": "OpeningHoursSpecification",
       dayOfWeek: h.days.map((d) => dayNames[d]),
@@ -127,7 +139,7 @@ export function serviceJsonLd(s: { slug: string; title: string; short: string; i
     description: `${s.short} ${s.intro[0]}`,
     url: abs(serviceUrl(s.slug)),
     provider: { "@id": BUSINESS_ID },
-    areaServed: business.serviceAreas.map((name) => ({ "@type": "City", name })),
+    areaServed: business.serviceAreas.map(cityNode),
     availableChannel: {
       "@type": "ServiceChannel",
       serviceUrl: abs(serviceUrl(s.slug)),
@@ -144,7 +156,7 @@ export function areaServiceJsonLd(a: { slug: string; name: string }) {
     serviceType: "שירותי הנדימן ותחזוקת בית",
     url: abs(`/areas/${a.slug}`),
     provider: { "@id": BUSINESS_ID },
-    areaServed: { "@type": "City", name: a.name },
+    areaServed: cityNode(a.name),
   };
 }
 

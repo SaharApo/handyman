@@ -8,6 +8,7 @@ import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 import { Mascot } from "@/components/mascot";
 import { OpenNow } from "@/components/open-now";
+import { Illustration } from "@/components/illustration";
 import { RoomPicker } from "@/components/room-picker";
 import { rooms } from "@/lib/rooms";
 import { CategoryIcon } from "@/components/icons";
@@ -89,10 +90,11 @@ export default function HomePage() {
 
       {/* Quotable facts for search engines and AI assistants */}
       <Section>
+        <div className="grid items-center gap-8 md:grid-cols-[1.5fr_1fr]">
         <div className="prose-he max-w-3xl text-lg">
           <h2 className="mb-3 text-2xl font-extrabold">מי אני ומה אני עושה</h2>
           <p>
-            {business.name} הוא שירות הנדימן של {business.ownerFirstName} {business.areaPhrase}. אני עובד בבתים ובדירות ב{business.serviceAreas.join(", ")}.
+            {business.name} הוא שירות הנדימן של {business.ownerFirstName} {business.areaPhrase}. אני עובד בבתים ובדירות ב{business.serviceAreas.join(", ")}, במרכז ישראל. השירות מיועד ללקוחות בישראל.
           </p>
           <p>
             השירותים כוללים הרכבת רהיטים (כולל IKEA), תליית טלוויזיה ומדפים, החלפת אסלה, ברז וסיפון, החלפת סיליקון, תיקון תריסים, החלפת צילינדר, צביעת קירות, תחזוקת גינה והגדרות ראוטר ובית חכם. המחיר נקבע אחרי תמונה בוואטסאפ.
@@ -100,6 +102,8 @@ export default function HomePage() {
           <p>
             אני לא מבצע עבודות חשמל, גז או אינסטלציה מורכבת. לשם כך צריך בעלי מקצוע מורשים. ליצירת קשר: וואטסאפ או טלפון, בלי טפסים.
           </p>
+        </div>
+        <Illustration group="home" id="hero" label="הנדימן בדירה עם ארגז כלים" />
         </div>
       </Section>
 
@@ -113,6 +117,7 @@ export default function HomePage() {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {categories.map((c) => (
             <article key={c.id} className="glass lift flex flex-col rounded-3xl p-6">
+              <Illustration group="categories" id={c.id} label={c.title} bare className="mb-4 overflow-hidden rounded-2xl" sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw" />
               <div className="mb-3 flex items-center gap-3">
                 <span className="flex size-12 items-center justify-center rounded-2xl bg-mint text-ink">
                   <CategoryIcon id={c.id} className="size-6" />

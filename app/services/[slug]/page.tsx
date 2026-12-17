@@ -14,6 +14,7 @@ import {
 import { areas } from "@/lib/areas";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
+import { Illustration } from "@/components/illustration";
 import { WhatsAppButton, PhoneButton } from "@/components/contact-buttons";
 import { BeforeAfter, Breadcrumbs, CtaBand, FaqList, Section, ServiceCard } from "@/components/ui-blocks";
 
@@ -76,7 +77,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <PhoneButton size="lg" />
             </div>
           </div>
-          <aside className="self-start glass rounded-3xl p-6">
+          <div className="space-y-4 self-start">
+            <Illustration group="services" id={s.slug} label={s.title} priority sizes="(min-width: 768px) 33vw, 100vw" />
+          <aside className="glass rounded-3xl p-6">
             <p className="text-sm font-bold text-ink-soft">מחיר</p>
             <p className="text-2xl font-extrabold text-brand-dark">הצעת מחיר בוואטסאפ</p>
             <p className="mt-2 text-sm text-ink-soft">המחיר נקבע אחרי תמונה בוואטסאפ, ללא התחייבות.</p>
@@ -90,6 +93,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               </div>
             </dl>
           </aside>
+          </div>
         </div>
       </div>
 

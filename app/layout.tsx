@@ -37,6 +37,16 @@ export const metadata: Metadata = {
   description: `${business.name}: הנדימן מקומי ${business.areaPhrase}. הרכבת רהיטים, תליית טלוויזיה, תיקוני אינסטלציה בסיסיים, תריסים, צבע וגינה. הצעת מחיר בוואטסאפ לפי תמונה.`,
   applicationName: business.name,
   formatDetection: { telephone: false },
+  alternates: { languages: { "he-IL": business.siteUrl, "x-default": business.siteUrl } },
+  category: "home services",
+  // תגיות גיאוגרפיות: קהל היעד הוא לקוחות בישראל
+  other: {
+    "geo.region": business.geo.region,
+    "geo.placename": business.city,
+    "geo.position": `${business.geo.lat};${business.geo.lng}`,
+    ICBM: `${business.geo.lat}, ${business.geo.lng}`,
+    "content-language": business.geo.locale,
+  },
   robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   openGraph: { siteName: business.name, locale: "he_IL", type: "website" },
 };

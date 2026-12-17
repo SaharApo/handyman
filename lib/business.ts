@@ -35,6 +35,17 @@ export const business = {
   /** המשפט שנוסף לכל שירות: "<שירות> בראשון לציון והסביבה" */
   areaPhrase: "בראשון לציון והסביבה",
   country: "IL",
+  countryName: "ישראל",
+  /** קהל היעד: לקוחות בישראל. משמש לתגיות גיאוגרפיות, hreflang וסכמה */
+  geo: {
+    lat: 31.973,
+    lng: 34.7925,
+    region: "IL-M",
+    regionName: "מחוז המרכז",
+    locale: "he-IL",
+    timezone: "Asia/Jerusalem",
+    currency: "ILS",
+  },
 
   /** TODO: שעות פעילות. day: 0=ראשון ... 6=שבת */
   hours: [

@@ -6,6 +6,7 @@ import { GUIDES_DATE, getGuide, guides, guideUrl } from "@/lib/guides";
 import { getService, serviceUrl } from "@/lib/services";
 import { articleJsonLd, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
+import { Illustration } from "@/components/illustration";
 import { Breadcrumbs, CtaBand, Section } from "@/components/ui-blocks";
 
 export const dynamicParams = false;
@@ -43,6 +44,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <Breadcrumbs items={[{ name: "בית", href: "/" }, { name: "מדריכים", href: "/guides" }, { name: g.title }]} />
         <h1 className="mt-4 text-3xl font-extrabold leading-tight md:text-5xl">{g.title}</h1>
         <p className="mt-4 text-lg text-ink-soft md:text-xl">{g.intro}</p>
+        <Illustration group="guides" id={g.slug} label={g.title} aspect="16/9" priority className="mt-6" sizes="(min-width: 768px) 768px, 100vw" />
         <p className="mt-3 text-sm text-ink-soft">
           נכתב על ידי {business.ownerFirstName}, {business.name}
         </p>
