@@ -75,6 +75,11 @@ export function Footer() {
         <p>
           העסק אינו מבצע עבודות חשמל. הן דורשות חשמלאי מורשה.
         </p>
+        <p className="mt-2 flex flex-wrap items-center justify-center gap-x-5">
+          <Link href="/accessibility" className="inline-block py-2 underline underline-offset-4">הצהרת נגישות</Link>
+          <Link href="/privacy" className="inline-block py-2 underline underline-offset-4">מדיניות פרטיות</Link>
+        </p>
+        {business.taxId && <p>עוסק מספר {business.taxId}</p>}
         <p className="mt-1">© {new Date().getFullYear()} {business.name}. כל הזכויות שמורות.</p>
       </div>
     </footer>

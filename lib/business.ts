@@ -16,6 +16,12 @@ export const business = {
   /** שם באנגלית (לשימוש בסכמה וב-llms.txt) */
   nameEn: "Handyman Rishon LeZion",
   ownerFirstName: "סהר",
+  /** TODO (אופציונלי): מספר עוסק. ריק = לא יוצג. אם יש, יוצג בכותרת התחתונה */
+  taxId: "" as string,
+  /** אחראי נגישות: מוצג בהצהרת הנגישות. אפשר להוסיף כאן אימייל */
+  accessibilityContact: { name: "סהר", email: "" as string },
+  /** תאריך עדכון ההצהרות המשפטיות (הצהרת נגישות ומדיניות פרטיות) */
+  legalUpdated: "17.12.2026",
   /** כתובת האתר (ללא / בסוף) */
   siteUrl: "https://thehandymate.net",
 
